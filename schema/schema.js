@@ -138,16 +138,16 @@ const RootQuery = new GraphQLObjectType({
             resolve(parent, args) {
                 console.log("args", args);
                 console.log("parent", parent);
-                // return _.find(books, {id: args.id})
-                return bookModel.findById(args.id);
+                return _.find(books, {id: args.id})
+                // return bookModel.findById(args.id);
             },
         },
         author: {
             type: AuthorType,
             args: { id: { type: GraphQLString } },
             resolve(parent, args) {
-                // return _.find(authors, {id: args.id})
-                return authorModel.findById(args.id);
+                return _.find(authors, {id: args.id})
+                // return authorModel.findById(args.id);
             },
         },
         books: {
